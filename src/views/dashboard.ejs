@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <!-- Header with welcome message and logout button -->
+    <h1>Welcome, <%= user.username %></h1>
+    <form action="logout" method="POST">
+        <button type="submit">Log Out</button>
+    </form>
+
+    <hr>
+
+    <!-- Create folder form - posts folder name to /folders -->
+     <h2>Create a Folder</h2>
+     <form action="/folders" method="POST">
+        <input type="text" name="name" placeholder="Folder name" required />
+        <button type="submit">Create</button>
+     </form>
+
+     <hr>
+
+    <!-- Folder list - loops through folders passed from the controller -->
+    <h2>Your Folders</h2>
+    <% if (folders.length === 0) { %>
+        <p>You don't got no folders</p>
+    <% } else { %>
+        <ul>
+            <% folders.forEach(folder => { %>
+                <li>
+                    <!-- Link to the folder's own page -->
+                     <a href="/folders/<%= folder.id %>"><%= folder.name %></a>
+                    - <%= folder.files.length %> file(s)
+                </li>
+            <% }) %>
+        </ul> 
+    <% } %>
+     
+</body>
+</html>

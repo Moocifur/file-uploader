@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= file.name %></title>
+</head>
+<body>
+    <!-- File name and back link-->
+    <h1><%= file.name %></h1>
+    <a href="/folders/<%= file.folderId %>">Back to Folder</a>
+    
+    <hr>
+
+    <!-- File details -->
+    <h2>File Details</h2>
+    <p>Size: <%= (file.size / 1024).toFixed(2) %> KB</p>
+    <p>Uploaded: <%= file.uploadedAt.toLocaleDateString() %></p>
+
+    <!-- Download button -->
+    <a href="/files/<%= file.id %>/download">
+        <button>Download!!</button>
+    </a>
+
+    <!-- Delete form -->
+    <form action="/files/<%= file.id %>/delete" method="POST">
+        <button type="submit">Delete File</button>
+    </form>
+</body>
+</html>

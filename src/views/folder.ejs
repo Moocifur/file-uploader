@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= folder.name %></title>
+</head>
+<body>
+
+    <!-- Folder name and back link -->
+     <h1><%= folder.name %></h1>
+     <a href="/dashboard">Back to Dashboard</a>
+
+    <hr>
+
+    <!-- Upload file form - enctype is required for file uploads -->
+    <h2>Upload a File</h2>
+    <form action="/folders/<%= folder.id %>/files" method="POST" enctype="multipart/form-data">
+        <!-- name="file" must match the string in upload.single("file") in the route -->
+        <input type="file" name="file" required />
+        <button type="submit">Upload</button>
+    </form>
+
+    <hr>
+
+    <!-- Rename folder form - posts new name to /folders/:id/update -->
+    <h2>Rename Folder</h2>
+    <form action="/folders/<%= folder.id %>/update" method="POST">
+        <input type="text" name="name" placeholder="New name" required />
+        <button type="submit">Rename</button>
+    </form>
+
+    <!-- Delete folder form - posts to folders/:id/delete -->
+    <form action="/folders/<%= folder.id %>/delete" method="POST">
+        <button type="submit">Delete Folder</button>
+    </form>
+    
+    <hr>
+
+    <!-- Share folder form - lets user pick hpw many days the link lasts -->
+    <h2>Share Folder</h2>
+    <form action="/folders/<%= folder.id %>/share" method="POST">
+        <label for="days">Link expires after:</label>
+        <select name="days" id="days">
+            <option value="1">1 day</option>
+            <option value="7">7 days</option>
+            <option value="10">10 days</option>
+            <option value="30">30 days</option>
+        </select>
+        <button type="submit">Generate Link</button>
+    </form>
+
+    <!-- Show the share link if one has been generated -->
+    <% if (folder.shareToken) { %>
+        <p>Share link:
+            <a href="/share/<%= folder.shareToken %>">
+                http://localhost:3000/share/<%= folder.shareToken %>
+            </a>
+        </p>
+        <p>Expires: <%= folder.shareExpiresAt.toLocaleDateString() %></p>
+    <% } %>
+
+    <!-- Files inside this folder -->
+    <h2>Files</h2>
+    <% if (folder.files.length === 0) { %>
+        <p>You got no files yet.</p>
+    <% } else { %>
+        <ul>
+            <% folder.files.forEach(file => { %>
+                <li>
+                    <a href="/files/<%= file.id %>"><%= file.name %></a>
+                </li>
+            <% }) %> 
+        </ul>
+    <% } %>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= folder.name %> (Shared)</title>
+</head>
+<body>
+    
+    <!-- Shared folder view - no login required to see this -->
+    <h1><%= folder.name %></h1>
+    <p>This folder has been shared with you.</p>
+
+    <hr>
+
+    <!-- Files in the shared folder -->
+    <h2>Files</h2>
+    <% if (folder.files.length === 0) { %>
+        <p>No files in this folder.</p>
+    <% } else { %>
+        <ul>
+            <% folder.files.forEach(file => { %>
+                <li>
+                    <!-- Link directly to Cloudinary URL so anyone can view the file -->
+                    <a href="<%= file.url %>" target="_blank"><%= file.name %></a>
+                    - <%= (file.size / 1024).toFixed(2) %> KB
+                </li>
+            <% }) %>
+        </ul>
+    <% } %>
+</body>
+</html>
